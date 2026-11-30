@@ -30,6 +30,7 @@ check "the warning day comes from the options file" '! grep -q notify-send "$LOG
 check "the reconnect button runs the script of the plugin" 'grep -q "readlink -f \"\$0\")\")/icloud-reconnect" "$ROOT/bin/watch-icloud" && grep -q "readlink -f \"\$0\")\")/icloud-reconnect" "$ROOT/bin/icloud-mount"'
 stub rclone 'case "$1" in listremotes) ;; esac'
 check "icloud-mount does nothing without the rclone remote" 'in_env "$ROOT/bin/icloud-mount" < /dev/null; [ $? = 0 ]'
+check "the click opens the reconnection in a terminal (bar-tui), never without a place to type the code" 'grep -q "^click = \"bar-tui .*/bin/icloud-reconnect\"" "$ROOT/module.toml"'
 check "manifest autostarts the mount" 'grep -q "^autostart = .*icloud-mount" "$ROOT/module.toml"'
 
 exit "$fail"

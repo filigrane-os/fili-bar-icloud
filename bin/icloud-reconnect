@@ -1,6 +1,6 @@
 #!/bin/bash
 # Renews the Apple session of iCloud Drive (password + 2FA code, valid for 30 days) then remounts ~/iCloud.
-# Interactive: started in a floating foot by the button of the iCloud notifications (bar-tui icloud-reconnect).
+# Interactive: started in a floating terminal (bar-tui) by a click on the module and by the button of the iCloud notifications.
 STATE="$HOME/.local/state/icloud"
 mkdir -p "$STATE"
 

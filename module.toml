@@ -5,6 +5,7 @@ side = "right"
 order = 6
 cmd = "./bin/icloud-state"
 interval = 300
-click = "./bin/icloud-reconnect"
+# Interactive (Apple password, then the 2FA code): in a floating terminal, like the button of the notification
+click = "bar-tui $PWD/bin/icloud-reconnect"
 autostart = ["./bin/icloud-mount"]
 packages = ["rclone"]
